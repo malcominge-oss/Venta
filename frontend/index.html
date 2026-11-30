@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9e7e2">
+  <title>Viajes y Reservas — Administración</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top-window">
+    <span class="window-mark">✈</span>
+    <span>Viajes y Reservas — Sistema de administración</span>
+    <span class="window-status" id="connectionStatus">Modo demostración · almacenamiento local</span>
+  </header>
+
+  <main class="app-shell">
+    <section class="app-heading">
+      <div>
+        <p class="overline">PANEL DE ADMINISTRACIÓN</p>
+        <h1>Viajes y Reservas</h1>
+        <p class="subheading">Gestión de usuarios, alojamientos, destinos y reservaciones.</p>
+      </div>
+      <div class="heading-mark">VR</div>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Apartados">
+      <button class="tab active" data-collection="usuarios">Usuarios</button>
+      <button class="tab" data-collection="alojamientos">Alojamiento</button>
+      <button class="tab" data-collection="destinos">Destinos</button>
+      <button class="tab" data-collection="reservas">Reservas</button>
+      <button class="tab" data-collection="resenas">Reseñas</button>
+    </nav>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <label class="search-label" for="searchInput">Buscar:</label>
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar en los registros...">
+        <div class="toolbar-spacer"></div>
+        <span id="recordCount" class="record-count">0 registros</span>
+        <button id="refreshBtn" class="btn btn-secondary">↻ Refrescar</button>
+      </div>
+
+      <div class="table-panel">
+        <div class="table-scroll">
+          <table id="recordsTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon">▤</div>
+            <strong>No hay registros para mostrar</strong>
+            <span>Utiliza el formulario inferior para crear un registro.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="record-editor">
+        <div class="editor-title-row">
+          <div>
+            <h2>Datos del registro</h2>
+            <p id="formHint">Completa los campos para crear o modificar un registro.</p>
+          </div>
+          <span class="id-chip" id="recordId">ID: nuevo registro</span>
+        </div>
+        <form id="recordForm" autocomplete="off">
+          <div id="formFields" class="form-fields"></div>
+          <div class="form-actions">
+            <button type="button" id="newBtn" class="btn btn-primary">＋ Crear nuevo</button>
+            <button type="submit" id="saveBtn" class="btn btn-success">Guardar cambios</button>
+            <button type="button" id="deleteBtn" class="btn btn-danger" disabled>Eliminar</button>
+            <button type="button" id="clearBtn" class="btn btn-secondary">Limpiar formulario</button>
+          </div>
+        </form>
+      </section>
+    </section>
+    <footer class="footer">
+      <span>Viajes y Reservas · Proyecto web</span>
+      <span>Los datos de esta versión se guardan en este navegador.</span>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
